@@ -1,0 +1,33 @@
+<div class="card">
+  <h2>Add New Ticket</h2>
+  <form (ngSubmit)="submitForm()">
+    <div>
+      <label>Title:</label>
+      <input [(ngModel)]="ticket.title" name="title" required />
+    </div>
+    <div>
+      <label>Description:</label>
+      <textarea [(ngModel)]="ticket.description" name="description"></textarea>
+    </div>
+    <div>
+      <label>Priority:</label>
+      <select [(ngModel)]="ticket.priority" name="priority">
+        <option>Low</option>
+        <option>Medium</option>
+        <option>High</option>
+      </select>
+    </div>
+    <div>
+      <label>Assigned To:</label>
+      <input [(ngModel)]="ticket.assignedTo" name="assignedTo" required />
+    </div>
+    <div>
+      <label>Status:</label>
+      <select [(ngModel)]="ticket.status" name="status">
+        <option>Open</option>
+        <option>Closed</option>
+      </select>
+    </div>
+    <button type="submit">➕ Add Ticket</button>
+  </form>
+</div>

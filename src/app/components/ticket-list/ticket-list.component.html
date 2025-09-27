@@ -1,0 +1,41 @@
+<div class="card">
+  <h2>Support Tickets</h2>
+
+  <!-- Filter Section -->
+  <div class="filter-box">
+    <label>Priority:</label>
+    <select [(ngModel)]="filterPriority">
+      <option value="">All</option>
+      <option>Low</option>
+      <option>Medium</option>
+      <option>High</option>
+    </select>
+
+    <label>Assigned To:</label>
+    <input [(ngModel)]="filterAssigned" placeholder="Search user" />
+
+    <button (click)="applyFilter()">🔍 Filter</button>
+  </div>
+
+  <!-- Ticket Table -->
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Title</th>
+        <th>Priority</th>
+        <th>Assigned</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let ticket of tickets; trackBy: trackById">
+        <td>{{ ticket.id }}</td>
+        <td>{{ ticket.title }}</td>
+        <td>{{ ticket.priority }}</td>
+        <td>{{ ticket.assignedTo }}</td>
+        <td>{{ ticket.status }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
